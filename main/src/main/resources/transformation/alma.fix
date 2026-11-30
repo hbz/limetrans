@@ -508,8 +508,7 @@ include("./marc/identifierISSN.fix")
 
 # MARC/024
 include("./marc/identifierISMN.fix")
-include("./marc/identifierDOI.fix")
-include("./marc/identifierVD.fix")
+include("./marc/identifierOther.fix")
 
 # MARC/026
 include("./marc/identifierFingerprint.fix")

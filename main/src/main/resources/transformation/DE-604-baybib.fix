@@ -49,7 +49,7 @@ if exists("@by")
 
   include("./marc/identifierISBN.fix")
   include("./marc/identifierISSN.fix")
-  include("./marc/identifierDOI.fix")
+  include("./marc/identifierOther.fix")
   include("./marc/person.fix")
   include("./marc/corporateBody.fix")
   include("./marc/titleStatement.fix")

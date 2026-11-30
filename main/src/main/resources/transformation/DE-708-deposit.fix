@@ -53,7 +53,7 @@ add_field("introx.localCollection", "deposit_hagen")
 paste("@id", "~(", "@isil", "~)", "001", join_char: "")
 copy_field("@id", "RecordIdentifier.identifierForTheRecord")
 
-include("./marc/identifierDOI.fix")
+include("./marc/identifierOther.fix")
 include("./marc/person.fix")
 include("./marc/corporateBody.fix")
 include("./marc/titleStatement.fix")
