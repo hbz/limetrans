@@ -2,6 +2,14 @@
 add_array("OnlineAccess[]")
 do list(path: "856??", "var": "$i")
   if member_local("$i")
-    call_macro("online-access")
+    if all_match("$i.u", "http.*(?:urn=|\\.(?:de|org)/)urn:.+")
+      add_hash("OnlineAccess[].$append", "relatedto": "URN-Link")
+      call_macro("copy-first-item", source: "$i.u", target: "OnlineAccess[].$last.uri")
+      call_macro("copy-first-item", source: "$i.z", target: "OnlineAccess[].$last.nonpublicnote")
+      call_macro("copy-first-item", source: "$i.3", target: "OnlineAccess[].$last.publicnote")
+      copy_field("$i.q", "OnlineAccess[].$last.format")
+    else
+      call_macro("online-access")
+    end
   end
 end
