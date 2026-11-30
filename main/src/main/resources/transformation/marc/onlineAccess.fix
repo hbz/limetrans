@@ -13,3 +13,10 @@ do list(path: "856??", "var": "$i")
     end
   end
 end
+
+unless any_equal("OnlineAccess[].*.relatedto", "URN-Link")
+  do list(path: "IdentifierURN[]", "var": "$i")
+    add_hash("OnlineAccess[].$append", "relatedto": "URN-Link")
+    paste("OnlineAccess[].$last.uri", "~https://nbn-resolving.org/", "$i.identifierURN", join_char: "")
+  end
+end
